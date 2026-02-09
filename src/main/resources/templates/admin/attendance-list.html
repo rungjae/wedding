@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#df8920",
+                        "background-light": "#fbfaf8",
+                        "background-dark": "#211a11",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif KR", "serif"],
+                        "sans": ["Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+    <style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-screen max-w-md mx-auto flex-col bg-background-light dark:bg-background-dark overflow-hidden border-x border-primary/10">
+    <header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-20">
+        <div class="text-[#1b150e] dark:text-white flex size-12 shrink-0 items-center cursor-pointer">
+            <span class="material-symbols-outlined">arrow_back_ios</span>
+        </div>
+        <h2 class="text-[#1b150e] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">참석 여부 확인</h2>
+    </header>
+    <div class="flex-1 overflow-y-auto">
+        <div class="flex flex-wrap gap-3 p-4">
+            <div class="flex min-w-[100%] flex-col gap-1 rounded-xl p-5 bg-primary/10 dark:bg-primary/20 border border-primary/10">
+                <p class="text-[#957650] dark:text-primary/70 text-xs font-bold uppercase tracking-wider">전체 하객 (동반 포함)</p>
+                <p class="text-[#1b150e] dark:text-white tracking-light text-3xl font-bold leading-tight">120명</p>
+            </div>
+            <div class="flex min-w-[158px] flex-1 flex-col gap-1 rounded-xl p-5 bg-[#f3eee8] dark:bg-[#2d251a]">
+                <p class="text-[#957650] dark:text-primary/70 text-sm font-medium">참석</p>
+                <div class="flex items-baseline gap-1">
+                    <p class="text-[#1b150e] dark:text-white tracking-light text-2xl font-bold leading-tight">85</p>
+                    <p class="text-[#957650] dark:text-primary/70 text-sm">명</p>
+                </div>
+            </div>
+            <div class="flex min-w-[158px] flex-1 flex-col gap-1 rounded-xl p-5 bg-[#f3eee8] dark:bg-[#2d251a]">
+                <p class="text-[#957650] dark:text-primary/70 text-sm font-medium">불참</p>
+                <div class="flex items-baseline gap-1">
+                    <p class="text-[#1b150e] dark:text-white tracking-light text-2xl font-bold leading-tight">35</p>
+                    <p class="text-[#957650] dark:text-primary/70 text-sm">명</p>
+                </div>
+            </div>
+        </div>
+        <div class="px-4 py-2">
+            <label class="flex flex-col min-w-40 h-11 w-full">
+                <div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-[#e6dcd1] dark:border-[#3d3429] bg-white dark:bg-[#2d251a] overflow-hidden focus-within:border-primary">
+                    <div class="text-primary flex items-center justify-center pl-4 pr-1">
+                        <span class="material-symbols-outlined text-xl">search</span>
+                    </div>
+                    <input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-[#1b150e] dark:text-white placeholder:text-[#957650] px-2 text-base font-normal leading-normal" placeholder="이름으로 검색"/>
+                </div>
+            </label>
+        </div>
+        <div class="sticky top-0 bg-background-light dark:bg-background-dark z-10">
+            <div class="flex border-b border-[#e6dcd1] dark:border-[#3d3429] px-4 gap-8">
+                <a class="flex flex-col items-center justify-center border-b-[2px] border-b-primary text-primary pb-3 pt-4" href="#">
+                    <p class="text-sm font-bold leading-normal tracking-[0.015em]">전체</p>
+                </a>
+                <a class="flex flex-col items-center justify-center border-b-[2px] border-b-transparent text-[#957650] pb-3 pt-4 hover:text-primary transition-colors" href="#">
+                    <p class="text-sm font-bold leading-normal tracking-[0.015em]">참석</p>
+                </a>
+                <a class="flex flex-col items-center justify-center border-b-[2px] border-b-transparent text-[#957650] pb-3 pt-4 hover:text-primary transition-colors" href="#">
+                    <p class="text-sm font-bold leading-normal tracking-[0.015em]">불참</p>
+                </a>
+            </div>
+        </div>
+        <div class="flex flex-col divide-y divide-[#e6dcd1]/50 dark:divide-[#3d3429]/50">
+            <div class="flex items-center bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-3 justify-between">
+                <div class="flex flex-col justify-center">
+                    <p class="text-[#1b150e] dark:text-white text-base font-bold leading-tight">김철수</p>
+                    <p class="text-[#957650] dark:text-primary/70 text-xs font-normal leading-normal mt-1">동반 인원: 1명</p>
+                </div>
+                <div class="shrink-0">
+                    <span class="px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[11px] font-bold uppercase tracking-wider">참석</span>
+                </div>
+            </div>
+            <div class="flex items-center bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-3 justify-between">
+                <div class="flex flex-col justify-center">
+                    <p class="text-[#1b150e] dark:text-white text-base font-bold leading-tight">이영희</p>
+                    <p class="text-[#957650] dark:text-primary/70 text-xs font-normal leading-normal mt-1">동반 인원: 0명</p>
+                </div>
+                <div class="shrink-0">
+                    <span class="px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[11px] font-bold uppercase tracking-wider">참석</span>
+                </div>
+            </div>
+        </div>
+        <div class="h-24"></div>
+    </div>
+    <button class="fixed bottom-6 right-6 size-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+        <span class="material-symbols-outlined">ios_share</span>
+    </button>
+</div>
+
+</body></html>

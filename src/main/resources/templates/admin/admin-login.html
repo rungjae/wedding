@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ddcda6",
+                        "background-light": "#f8f6f1",
+                        "background-dark": "#363330",
+                        "border-gold": "#e2ded5",
+                        "text-main": "#181611",
+                        "text-muted": "#877c5e"
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Noto Serif", serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center justify-center p-6">
+<!-- Decoration Element (Subtle floral/pattern background simulation) -->
+<div class="fixed inset-0 pointer-events-none opacity-40 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-64 h-64 border border-primary/20 rounded-full"></div>
+    <div class="absolute -bottom-12 -right-12 w-48 h-48 border border-primary/20 rounded-full"></div>
+</div>
+<!-- Main Container -->
+<div class="relative w-full max-w-[400px] flex flex-col items-center z-10">
+    <!-- Top App Bar / Back Navigation -->
+    <div class="w-full flex items-center justify-between mb-8">
+        <button class="text-text-main dark:text-white flex items-center gap-1 text-sm font-medium transition-opacity hover:opacity-70"
+                onclick="location.href='/'">
+            <span class="material-symbols-outlined !text-[20px]">arrow_back_ios</span>
+            <span class="font-sans">이전으로</span>
+        </button>
+    </div>
+    <!-- Headline Section -->
+    <div class="text-center mb-10">
+        <h1 class="text-text-main dark:text-white tracking-widest text-[28px] font-bold leading-tight mb-2 uppercase">
+            Admin Login
+        </h1>
+        <p class="text-text-muted text-sm font-sans tracking-tight">관리자 계정으로 로그인해 주세요</p>
+    </div>
+    <!-- Login Card -->
+    <div class="w-full bg-white dark:bg-[#2a2825] p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] border border-primary/10">
+        <form class="space-y-6" id="adminLoginForm" action="/admin/login" method="post">
+            <div th:if="${error}" class="w-full p-3 mb-4 text-sm text-red-500 bg-red-50 rounded-lg text-center">
+                <span th:text="${error}">에러 메시지</span>
+            </div>
+            <!-- ID Field -->
+            <div class="flex flex-col gap-2">
+                <p class="text-text-main dark:text-white text-xs font-bold uppercase tracking-widest font-sans ml-1">
+                    아이디</p>
+                <div class="relative">
+                    <input class="form-input flex w-full rounded-lg text-text-main dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-border-gold dark:border-white/10 bg-background-light dark:bg-white/5 h-14 placeholder:text-text-muted/60 px-4 text-base font-sans"
+                           placeholder="아이디를 입력하세요" type="text" id="adminId" name="adminId"/>
+                </div>
+            </div>
+            <!-- Password Field -->
+            <div class="flex flex-col gap-2">
+                <p class="text-text-main dark:text-white text-xs font-bold uppercase tracking-widest font-sans ml-1">
+                    비밀번호</p>
+                <div class="flex w-full items-stretch relative">
+                    <input class="form-input flex w-full rounded-lg text-text-main dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-border-gold dark:border-white/10 bg-background-light dark:bg-white/5 h-14 placeholder:text-text-muted/60 px-4 text-base font-sans"
+                           placeholder="비밀번호를 입력하세요" type="password" id="adminPw" name="adminPw"/>
+                    <button class="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted hover:text-primary transition-colors"
+                            type="button">
+                        <span class="material-symbols-outlined !text-[20px]">visibility</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Action Button -->
+            <div class="pt-4">
+                <button class="w-full flex cursor-pointer items-center justify-center rounded-lg h-14 bg-primary text-text-main text-base font-bold tracking-widest transition-all hover:bg-[#d4c295] active:scale-[0.98] shadow-md"
+                        type="submit">
+                    <span class="font-sans">로그인</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    <!-- Footer Links -->
+    <div class="mt-12 flex flex-col items-center gap-4">
+        <a class="text-text-muted dark:text-white/40 text-sm font-sans underline underline-offset-4 hover:text-primary transition-colors"
+           th:href="@{/}">
+            메인 초대장으로 돌아가기
+        </a>
+        <div class="mt-8">
+            <div class="h-[1px] w-12 bg-primary/30 mx-auto mb-4"></div>
+            <p class="text-[10px] text-text-muted tracking-widest uppercase font-sans">Wedding Invitation Management
+                System</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" class="light" lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af37",
+                        "background-light": "#fdfcfb",
+                        "background-dark": "#1a1814",
+                        "beige-light": "#f8f4f0",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background-color: #fdfcfb;
+        }
+        .snap-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        section {
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            overflow-y: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        section::-webkit-scrollbar {
+            display: none;
+        }
+        .nav-item {
+            @apply block px-4 py-3 text-sm tracking-widest border-b border-primary/10 last:border-0;
+        }
+    </style>
+    <style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light font-display text-slate-800">
+<div class="fixed top-6 left-6 z-50">
+    <div class="relative group">
+        <button class="w-12 h-12 flex items-center justify-center bg-white/90 backdrop-blur-md rounded-full shadow-lg text-primary border border-primary/20">
+            <span class="material-icons">menu</span>
+        </button>
+        <div class="hidden group-focus-within:block group-hover:block absolute top-14 left-0 w-48 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-primary/10 overflow-hidden">
+            <a class="nav-item" href="#hero">메인</a>
+            <a class="nav-item" href="#invitation">인사말</a>
+            <a class="nav-item" href="#calendar">일시 및 장소</a>
+            <a class="nav-item" href="#gallery">갤러리</a>
+            <a class="nav-item" href="#registry">마음 전하실 곳</a>
+            <a class="nav-item" href="#guestbook">방명록</a>
+            <a class="nav-item" href="#rsvp">참석 여부</a>
+        </div>
+    </div>
+</div>
+<div class="snap-container">
+    <section class="flex flex-col items-center justify-center text-center relative" id="hero">
+        <div class="absolute inset-0 z-0">
+            <!--메인 배경 사진 링크-->
+            <img alt="Wedding Hero" class="w-full h-full object-cover"
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbk_PfjtzGefL3jnUWlp_uOq5XiRCnUR7r1YzsPRpporbO4xPRnVRm1RzuYBXGIMkPaKgY1i_uJ1KZnAezELkCi7Apjoguvnnu5zdX6s6MYEnLlE6tag7c7jHP75ro_RNJzdbADwhtuKsPlckj9LE9Ma9IN11sIGOQ8dGSUMxJR2KPNdUT9WZEVxg16Wd9XZDNRP3vBK6O2DSvKtmZpjFQtxMsT0gSFJNRn_Zn1zEVGwWkZq79mCUyS58dh93im_41ofK9zymY8ps"/>
+            <div class="absolute inset-0 bg-black/20"></div>
+        </div>
+        <div class="relative z-10 text-white p-6">
+            <p class="uppercase tracking-[0.4em] text-xs mb-4 text-white/80">Save the Date</p>
+            <h1 class="text-4xl font-bold mb-2 tracking-widest"
+                th:text="${invitation.groomName} + ' &amp; ' + ${invitation.brideName}">
+            </h1>
+            <div class="w-10 h-px bg-white mx-auto my-6"></div>
+            <p class="text-lg tracking-widest font-light"
+               th:text="${#temporals.format(invitation.weddingDate, 'yyyy. MM. dd. EEE a hh:mm')}">
+                2025. 10. 26. 일 오후 12:00
+            </p>
+            <p class="mt-2 text-xs opacity-80" th:text="${invitation.location}" style="white-space: pre-line;">GRAND
+                HYATT SEOUL, BALLROOM</p>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50">
+            <span class="material-symbols-outlined text-3xl">expand_more</span>
+        </div>
+    </section>
+    <section class="flex items-center justify-center bg-background-light px-8" id="invitation">
+        <div class="max-w-md w-full text-center space-y-10">
+            <div class="flex justify-center mb-4">
+                <span class="material-symbols-outlined text-primary/40 text-4xl">favorite</span>
+            </div>
+            <h2 class="text-xl font-bold tracking-[0.3em] text-primary">인사말</h2>
+            <div class="space-y-6 leading-loose text-slate-600 font-light">
+                <p th:text="${invitation.message}" style="white-space: pre-line;">축하부탁드립니다</p>
+            </div>
+            <div class="pt-8 grid grid-cols-1 gap-4 text-sm border-t border-primary/10">
+                <!-- 신랑 -->
+                <div class="flex justify-center gap-6">
+                    <p class="font-medium text-slate-400">
+                        <span th:text="${invitation.groomFatherName}"></span> ·
+                        <span th:text="${invitation.groomMotherName}"></span>
+                        <span class="text-slate-300 mx-2 text-xs">의 장남</span>
+                        <span class="text-slate-800 font-bold" th:text="${invitation.groomName}"></span>
+                    </p>
+                </div>
+
+                <!-- 신부 -->
+                <div class="flex justify-center gap-6">
+                    <p class="font-medium text-slate-400">
+                        <span th:text="${invitation.brideFatherName}"></span> ·
+                        <span th:text="${invitation.brideMotherName}"></span>
+                        <span class="text-slate-300 mx-2 text-xs">의 장녀</span>
+                        <span class="text-slate-800 font-bold" th:text="${invitation.brideName}"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="flex items-center justify-center bg-white px-8" id="calendar">
+        <div class="max-w-md w-full text-center">
+            <h2 class="text-xl font-bold tracking-[0.3em] text-primary mb-10"
+                th:text="${#temporals.format(invitation.weddingDate, 'yyyy. MM')}">2024. 10</h2>
+            <!-- grid grid-cols-7 >> 모든 내용물을 무조건 7개씩 가로로 배치하고, 8번째부터는 다음 줄로 넘김 -->
+            <div class="grid grid-cols-7 gap-y-4 text-xs mb-10 text-slate-500">
+                <div class="text-red-400">SUN</div>
+                <div>MON</div>
+                <div>TUE</div>
+                <div>WED</div>
+                <div>THU</div>
+                <div>FRI</div>
+                <div class="text-slate-400">SAT</div>
+                <!--th:block 1일 시작 전 "빈 칸" 만들기>> startDayOfWeek가 2라면(화요일), 타임리프가 빈 <div></div>를 2개 그려줌 -->
+                <th:block th:if="${startDayOfWeek > 0}">
+                    <div th:each="num : ${#numbers.sequence(1, startDayOfWeek)}"></div>
+                </th:block>
+                <!--1부터 마지막날짜(lastDay)까지 div를 만들어줌-->
+                <div th:each="day : ${#numbers.sequence(1, lastDay)}"
+                     class="relative py-2 flex items-center justify-center">
+                    <!--th:if: 반복문을 돌다가 현재 숫자(day)가 하필 결혼식 날짜(weddingDate.dayOfMonth)와 똑같을 때만 이 태그를 화면에 보여줌-->
+                    <span th:if="${day == invitation.weddingDate.dayOfMonth}"
+                          class="absolute inset-0 bg-primary rounded-full scale-90"></span>
+                    <!--h:classappend: 날짜가 같으면 text-white(글자색 흰색)와 font-bold(굵게)라는 스타일(Class)을 추가-->
+                    <span th:text="${day}"
+                          th:classappend="${day == invitation.weddingDate.dayOfMonth} ? 'text-white font-bold' : ''"
+                          class="relative z-10"></span>
+                </div>
+            </div>
+            <div class="space-y-4 pt-8 border-t border-primary/10">
+                <p class="text-base font-bold text-slate-800"
+                   th:text="${#temporals.format(invitation.weddingDate, 'yyyy. MM. dd. EEE a hh:mm')}">10월 26일 토요일 오후
+                    12시 30분</p>
+                <div class="space-y-1">
+                    <p class="text-slate-500 font-medium text-sm" th:text="${invitation.location}"
+                       style="white-space: pre-line;">그랜드 하얏트 서울, 그랜드 볼룸</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="bg-beige-light flex flex-col items-center py-20 px-4" id="gallery">
+        <h2 class="text-xl font-bold tracking-[0.3em] text-primary mb-12">GALLERY</h2>
+        <div class="grid grid-cols-2 gap-2 w-full max-w-sm">
+            <div class="col-span-1 aspect-[3/4] rounded overflow-hidden">
+                <img alt="Gallery 1" class="w-full h-full object-cover"
+                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoNVXOnoYHNIV0pIdeeRPXZcKG9QoG87LLneLT5KKKKcQeRPbZn2jSXrslY7YM3UbVUPDhi_ltIJR5PItcFnX8doQkqW3K73v6DFF-rYijN__5K_4Wof6emFlPIPlhMePHhNfvc8XRzkP_TTVsf1gLr1h0uMVEi2VuGE-xWHj2CunWKQ3BXNPBv9zD3otCq4IHUzGkqExDIJy2nQs5fr9FpOnj1httgBk0d-E6Camz-2tNjhpqyuqDobKraDGmKu2buZe4VL5zqSQ"/>
+            </div>
+            <div class="col-span-1 aspect-[3/4] rounded overflow-hidden">
+                <img alt="Gallery 2" class="w-full h-full object-cover"
+                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBro3SW-vTlZbn9au8VD7dsVBgMVs1FRZlYcF97NJqBUSzQzsx_isz0BkVY_tHZw7oR9KKMe4IkSEUebeWPv7J2KKCvuLA7uxVchvRMGfiDuiShuG6JFtKTJPANAm6PMwdryvw_-uYlJ6GDyGsn0UWBrDaILKxh4N6Fiqs1fAOTFaL8V4eCP72W6nLDF0_ARqTQZbDw491fE69AbX4RNXXnOs6atDCt4SQ56QWclTi059NA96AK3iY7_rMbognD03LSStehUxZFG3I"/>
+            </div>
+            <div class="col-span-1 aspect-[3/4] rounded overflow-hidden">
+                <img alt="Gallery 3" class="w-full h-full object-cover"
+                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5EOWGuczuQWr-RpC22lpiD8IWDpGHGJMMWnxpogTouelKseI5ORN8DjVV2bygRL_-vNQGJYJIRyl2u4xtv57rADGDfofwy7H07J4zImyJ4hm1GYBLeGdfDrNz0B7756euV6M_E21KoWPrqaYv3QPlFQbE7a-WYDcZmCuUO4J9mYBae92ClmwZLbfQfwJkzOyLprPfsxrbY7tVoDTaGkaS60LcvmWf9CRSQkjtPocPYBslLYW1BIzhCkvuuQ_OYhf3PWjWRbjH_CA"/>
+            </div>
+            <div class="col-span-1 aspect-[3/4] rounded overflow-hidden">
+                <img alt="Gallery 4" class="w-full h-full object-cover"
+                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFl299uZVgnp7koSBp3MQiLc9Go_afw-s10X9NrmwkaFCDzeYbHHDBt8RZMJ01eklelmnUmmb55DcX0UXifbloTIVi6k8OuzuGmf1Y2hQtFzYZtVdR6FTQLkLLY4NscQuaqt6JfiowlgIhD79h1dtYlcBwVxJrLXWLyilRWOdqGcHbOec16RLAuTkEk6REyVzbmOvUjqaht8mqm2kOEjLxzxIS-5gP8FVlJsVDFG11fM24_bE_n39V7tlg4qE9q-vqvwi_0acTLvM"/>
+            </div>
+        </div>
+    </section>
+    <section class="flex items-center justify-center bg-background-light px-8" id="registry">
+        <div class="max-w-md w-full">
+            <div class="text-center mb-10">
+                <h2 class="text-xl font-bold tracking-[0.3em] text-primary mb-4">마음 전하실 곳</h2>
+                <p class="text-sm text-slate-400 leading-relaxed font-light">축복의 의미로 전해주시는 따뜻한 마음<br/>감사히 잊지 않고 잘 살겠습니다.
+                </p>
+            </div>
+            <div class="space-y-3">
+                <div class="border border-primary/10 bg-white rounded shadow-sm overflow-hidden">
+                    <button class="w-full px-6 py-5 flex justify-between items-center text-left">
+                        <span class="text-sm font-medium tracking-wide">신랑측 계좌번호</span>
+                        <span class="material-icons text-primary/50 text-xl">expand_more</span>
+                    </button>
+                    <div class="px-6 py-5 bg-beige-light border-t border-primary/5">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-slate-400 mb-1">신한은행</p>
+                                <p class="text-sm font-medium tracking-wider">110-123-456789</p>
+                                <p class="text-xs text-slate-500 mt-1">예금주: 김민준</p>
+                            </div>
+                            <button class="px-3 py-1.5 border border-primary text-primary text-[10px] rounded uppercase font-bold tracking-widest">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-primary/10 bg-white rounded shadow-sm overflow-hidden">
+                    <button class="w-full px-6 py-5 flex justify-between items-center text-left">
+                        <span class="text-sm font-medium tracking-wide">신부측 계좌번호</span>
+                        <span class="material-icons text-primary/50 text-xl">expand_more</span>
+                    </button>
+                    <div class="px-6 py-5 bg-beige-light border-t border-primary/5">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-slate-400 mb-1">국민은행</p>
+                                <p class="text-sm font-medium tracking-wider">921102-01-234567</p>
+                                <p class="text-xs text-slate-500 mt-1">예금주: 박서연</p>
+                            </div>
+                            <button class="px-3 py-1.5 border border-primary text-primary text-[10px] rounded uppercase font-bold tracking-widest">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 방명록 부분 -->
+    <section class="flex flex-col items-center bg-white py-16 px-8" id="guestbook">
+        <div class="max-w-md w-full h-full flex flex-col">
+            <h2 class="text-xl font-bold tracking-[0.3em] text-primary text-center mb-8 shrink-0">방명록</h2>
+            <div class="mb-8 p-6 bg-beige-light/50 rounded-xl border border-primary/10 space-y-4 shrink-0">
+                <div class="space-y-1">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">성함</label>
+                    <!-- id="gbName" 추가 -->
+                    <input id="gbName"
+                           class="w-full bg-white border border-primary/10 rounded-lg px-4 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none"
+                           placeholder="이름을 입력하세요" type="text"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">축하 메시지</label>
+                    <!-- id="gbContent" 추가 -->
+                    <textarea id="gbContent"
+                              class="w-full bg-white border border-primary/10 rounded-lg px-4 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none h-20 resize-none"
+                              placeholder="축하의 한마디를 남겨주세요"></textarea>
+                </div>
+                <!-- onclick="submitGuestbook()" 추가 -->
+                <button onclick="submitGuestbook()"
+                        class="w-full bg-primary text-white py-3 rounded-lg text-sm tracking-widest font-bold shadow-md shadow-primary/10 hover:bg-primary/90 transition-all">
+                    등록하기
+                </button>
+            </div>
+            <div id="guestbook-list" class="flex-grow overflow-y-auto space-y-4 mb-4 pr-1">
+                <!-- 1. 방명록 목록이 있을 때 -->
+                <div th:if="${!guestbooks.isEmpty()}" th:each="post : ${guestbooks}"
+                     class="p-5 bg-white rounded-lg border border-primary/5 shadow-sm">
+                    <div class="flex justify-between items-start mb-2">
+                        <p th:text="${post.name}" class="text-xs font-bold text-slate-800">이름</p>
+                        <!-- 날짜를 yyyy.MM.dd 형식으로 표시하려면 th:text="${#temporals.format(post.createdAt, 'yyyy.MM.dd')}" -->
+                        <p th:text="${#temporals.format(post.createdAt, 'yyyy.MM.dd')}"
+                           class="text-[10px] text-slate-300">2026.01.01</p>
+                    </div>
+                    <p th:text="${post.content}" class="text-sm text-slate-600 font-light leading-relaxed">두 분의 결혼을 진심으로
+                        축하드립니다! 꽃길만 걸으세요 :)</p>
+                </div>
+
+                <!-- 2. 방명록이 하나도 없을 때 표시될 영역 (Empty State) -->
+                <div th:unless="${!guestbooks.isEmpty()}"
+                     class="empty-msg py-12 text-center flex flex-col items-center justify-center space-y-2 bg-white/50 rounded-lg border border-dashed border-primary/20">
+                    <span class="material-symbols-outlined text-3xl text-slate-300">edit_note</span>
+                    <p class="text-xs text-slate-400 font-light">아직 등록된 축하 메시지가 없어요.</p>
+                    <p class="text-[10px] text-primary/60">첫 번째 축하의 주인공이 되어주세요! ✨</p>
+                </div>
+            </div>
+
+            <!-- 더보기 버튼 추가 -->
+            <button id="load-more-btn" onclick="loadMoreGuestbook()"
+                    class="w-full py-3 mt-4 text-xs font-bold text-slate-400 border border-slate-200 rounded-lg hover:border-primary hover:text-primary transition-colors">
+                메시지 더보기
+            </button>
+        </div>
+    </section>
+
+    <!-- 참석여부 조사 부분 -->
+    <section class="flex flex-col items-center justify-between bg-beige-light py-20 px-8" id="rsvp">
+        <div class="max-w-md w-full">
+            <h2 class="text-xl font-bold tracking-[0.3em] text-primary text-center mb-6">RSVP</h2>
+            <p class="text-center text-sm text-slate-400 mb-12 font-light">원활한 식사 준비를 위해<br/>참석 여부를 알려주시면 감사하겠습니다.</p>
+            <form id="attendanceForm" class="space-y-6">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-slate-400">
+                        성함
+                    </label>
+                    <input
+                            type="text"
+                            name="name"
+                            required
+                            class="w-full bg-white border border-primary/10 rounded-lg p-4 focus:ring-1 focus:ring-primary focus:border-primary text-sm outline-none"
+                            placeholder="성함을 입력해주세요"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-slate-400">
+                        참석 인원
+                    </label>
+                    <select
+                            name="guestCount"
+                            class="w-full bg-white border border-primary/10 rounded-lg p-4 focus:ring-1 focus:ring-primary focus:border-primary text-sm appearance-none outline-none"
+                    >
+                        <option value="1">본인 포함 1명</option>
+                        <option value="2">2명</option>
+                        <option value="3">3명</option>
+                        <option value="4">4명 이상</option>
+                    </select>
+                </div>
+
+                <!-- 참석 여부 -->
+                <input type="hidden" name="attending" id="attending" value="true"/>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button
+                            type="button"
+                            id="attendBtn"
+                            class="py-4 rounded-lg bg-primary text-white font-bold text-sm shadow-lg shadow-primary/20"
+                    >
+                        참석합니다
+                    </button>
+
+                    <button
+                            type="button"
+                            id="absentBtn"
+                            class="py-4 rounded-lg bg-white border border-primary/20 text-slate-400 font-bold text-sm"
+                    >
+                        미참석
+                    </button>
+                </div>
+            </form>
+            <div class="mt-20 text-center opacity-40">
+                <p class="text-primary font-bold text-lg mb-2 italic">Minjun &amp; Seoyeon</p>
+                <p class="text-[8px] tracking-[0.5em] uppercase text-slate-500">2024.10.26 Wedding Invitation</p>
+            </div>
+        </div>
+        <div class="w-full text-center pb-4">
+            <!-- 1. 로그인 상태일 때: 로그아웃, 관리자 메뉴 버튼 표시 -->
+            <div class="flex flex-col items-center gap-1"> <!-- flex-col로 세로 배치 -->
+                <a th:if="${session.ADMIN_LOGIN != null}" th:href="@{/admin/logout}"
+                   class="text-[10px] text-slate-300 hover:text-primary transition-colors">로그아웃</a>
+                <a th:if="${session.ADMIN_LOGIN != null}" th:href="@{/admin}"
+                   class="text-[10px] text-slate-300 hover:text-primary transition-colors">관리자 메뉴로</a>
+            </div>
+
+            <!-- 2. 로그아웃 상태일 때: 관리자 로그인 버튼 표시 -->
+            <a th:unless="${session.ADMIN_LOGIN != null}"
+               th:href="@{/admin/login}"
+               class="text-[10px] text-slate-300 hover:text-primary transition-colors">
+                관리자 로그인
+            </a>
+        </div>
+    </section>
+</div>
+
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const form = document.getElementById("attendanceForm");
+        const attendingInput = document.getElementById("attending");
+        const guestCountSelect = form.querySelector("select[name='guestCount']");
+        const attendBtn = document.getElementById("attendBtn");
+        const absentBtn = document.getElementById("absentBtn");
+
+        function setAttendUI(isAttend) {
+            attendingInput.value = isAttend;
+
+            if (isAttend) {
+                guestCountSelect.disabled = false;
+                attendBtn.classList.add("bg-primary", "text-white");
+                absentBtn.classList.remove("bg-primary", "text-white");
+                absentBtn.classList.add("bg-white", "text-slate-400");
+            } else {
+                guestCountSelect.disabled = true;
+                guestCountSelect.value = "1";
+                absentBtn.classList.add("bg-primary", "text-white");
+                attendBtn.classList.remove("bg-primary", "text-white");
+                attendBtn.classList.add("bg-white", "text-slate-400");
+            }
+        }
+
+        attendBtn.addEventListener("click", () => {
+            setAttendUI(true);
+            submitForm();
+        });
+
+        absentBtn.addEventListener("click", () => {
+            setAttendUI(false);
+            submitForm();
+        });
+
+        function submitForm() {
+            const data = {  //data라는 객체에 이름, 참석 여부, 인원 수를 담음
+                name: form.name.value.trim(),
+                attend: attendingInput.value === "true",
+                companionCount: Number(guestCountSelect.value)
+            };
+
+            if (!data.name) {
+                alert("성함을 입력해주세요.");
+                return;
+            }
+            //JSON파일로 변환하고  "/api/attendance" 이름의 controller로 전달
+            fetch("/api/attendance", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(res => {
+                if (!res.ok) throw new Error();
+                alert("참석 여부가 정상적으로 전달되었습니다.");
+                form.reset();
+                setAttendUI(true);
+            })
+            .catch(() => {
+                alert("전송 중 오류가 발생했습니다.");
+            });
+        }
+
+        // 초기값 페이지 처음 열릴 때 기본값을 "참석"으로 설정
+        setAttendUI(true);
+    });
+
+    //방명록 제출 버튼 동작
+    function submitGuestbook() {
+        const nameInput = document.getElementById('gbName');
+        const contentInput = document.getElementById('gbContent');
+        const listContainer = document.getElementById('guestbook-list'); // 새글이 들어갈 위치를 정해줌 guestbook-list 로 id가 되어있는곳에 새글이 들어감
+
+        if (!nameInput.value.trim() || !contentInput.value.trim()) {
+            alert("성함과 축하 메시지를 모두 입력해주세요.");
+            return;
+        }
+
+        const data = {
+            name: nameInput.value,
+            content: contentInput.value
+        };
+
+        fetch('/api/guestbook', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(res => {
+            if (!res.ok) throw new Error();
+
+            // 목록에서 "메시지가 없어요" 문구가 있다면 삭제
+            const emptyMsg = listContainer.querySelector('.empty-msg'); // 지워져야할 div의 class에 empty-msg명시
+            if (emptyMsg) emptyMsg.remove();
+
+            // 현재 날짜 생성
+            const now = new Date();
+            const formattedDate = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+
+            // 새 글 템플릿 (기존 디자인 유지)
+            const newPost = `
+                <div class="p-5 bg-white rounded-lg border border-primary/5 shadow-sm">
+                    <div class="flex justify-between items-start mb-2">
+                        <p class="text-xs font-bold text-slate-800">${data.name}</p>
+                        <p class="text-[10px] text-slate-300">${formattedDate}</p>
+                    </div>
+                    <p class="text-sm text-slate-600 font-light leading-relaxed">${data.content}</p>
+                </div>
+            `;
+
+            // 목록 맨 위에 추가
+            listContainer.insertAdjacentHTML('afterbegin', newPost);
+
+            // 입력창 비우기
+            nameInput.value = '';
+            contentInput.value = '';
+            alert("축하 메시지가 등록되었습니다! ✨");
+        })
+        .catch(() => alert("전송 중 오류가 발생했습니다. 다시 시도해 주세요."));
+    }
+
+
+</script>
+</html>
