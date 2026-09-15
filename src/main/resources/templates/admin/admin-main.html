@@ -180,15 +180,17 @@
         <!-- 2. 하단 버튼들을 가로로 나란히 배치 (gap-2로 사이 간격 조절) -->
         <div class="flex gap-2">
             <!-- 참석 여부 확인하기 -->
-            <button class="flex-1 border-2 border-primary text-primary hover:bg-primary/5 font-display font-bold py-4 rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm">
+            <a th:href="@{/admin/attendance}"
+               class="flex-1 border-2 border-primary text-primary hover:bg-primary/5 font-display font-bold py-4 rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm">
                 <span class="material-symbols-outlined text-xl">list_alt</span>
                 참석 여부 확인
-            </button>
+            </a>
 
-            <!-- 사진 수정하기 -->
-            <button class="flex-1 border-2 border-primary text-primary hover:bg-primary/5 font-display font-bold py-4 rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm">
+            <!-- 사진 수정하기 (미구현: 준비 중) -->
+            <button type="button" disabled title="준비 중인 기능입니다"
+                    class="flex-1 border-2 border-[#e0dcd7] dark:border-[#5a524b] text-[#a89d91] font-display font-bold py-4 rounded-xl flex items-center justify-center gap-2 text-sm cursor-not-allowed opacity-60">
                 <span class="material-symbols-outlined text-xl">add_a_photo</span>
-                사진 수정하기
+                사진 수정하기 (준비 중)
             </button>
         </div>
     </footer>
