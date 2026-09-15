@@ -1,6 +1,7 @@
 package com.example.wedding.controller;
 
 import com.example.wedding.entity.Admin;
+import com.example.wedding.interceptor.CsrfInterceptor;
 import com.example.wedding.service.AdminService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
@@ -8,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.UUID;
 
 /**
  * [관리자 로그인 컨트롤러]
@@ -53,6 +56,8 @@ public class AdminLoginController {
         // 3. 로그인 성공 → 세션에 관리자 정보 저장
         session.setAttribute("ADMIN_LOGIN", true);
         session.setAttribute("ADMIN_ID", admin.getId());
+        // CSRF 토큰 발급 (로그인 이후 상태 변경 요청 검증용)
+        session.setAttribute(CsrfInterceptor.CSRF_SESSION_KEY, UUID.randomUUID().toString());
 
         // 4. 관리자 메인 페이지 이동
         return "redirect:/admin";

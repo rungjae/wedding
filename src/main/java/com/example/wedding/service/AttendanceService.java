@@ -29,33 +29,38 @@ public class AttendanceService {
     }
 
     /**
-     * 성함,참성여부.동반인원 저장
+     * 성함, 참석여부, 참석 인원(본인 포함) 저장
      * RSVP 요청 1건을 저장한다
      *
      * - 이름은 필수
-     * - 동반 인원은 0 이상만 허용
+     * - 참석하는 경우 인원은 본인 포함 1명 이상이어야 함
+     * - 불참하는 경우 인원은 0명이어야 함 (Controller에서 강제로 0 처리해 전달)
      * - 모든 검증을 통과한 경우에만 DB에 저장된다
      *
      * Controller는 요청 전달만 담당하고,
      * 저장 규칙은 Service가 책임진다
      * @param name
      * @param attending
-     * @param companionCount
+     * @param guestCount 본인 포함 총 참석 인원 (불참 시 0)
      */
-    public void save(String name, boolean attending, int companionCount) {
+    public void save(String name, boolean attending, int guestCount) {
 
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("이름은 필수입니다.");
         }
 
-        if (companionCount < 0) {
-            throw new IllegalArgumentException("동반 인원은 0 이상이어야 합니다.");
+        if (attending && guestCount < 1) {
+            throw new IllegalArgumentException("참석 인원은 본인 포함 1명 이상이어야 합니다.");
+        }
+
+        if (!attending && guestCount != 0) {
+            throw new IllegalArgumentException("불참하는 경우 인원은 0명이어야 합니다.");
         }
 
         Attendance attendance = Attendance.create(
                 name,
                 attending,
-                companionCount
+                guestCount
         );
         //JpaRepository가 제공하는 기본메서드(save)
         attendanceRepository.save(attendance);
@@ -75,7 +80,7 @@ public class AttendanceService {
 
     /**
      * 총 참석 인원 계산
-     * - 참석(true)인 사람들의 (본인 + 동반 인원) 합계
+     * - 참석(true)인 사람들의 guestCount(본인 포함) 합계
      */
     public int getTotalAttendeeCount() {
         return Optional.ofNullable(attendanceRepository.sumTotalAttendees()).orElse(0);

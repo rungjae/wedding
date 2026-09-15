@@ -2,23 +2,40 @@ package com.example.wedding;
 
 import com.example.wedding.entity.Invitation;
 import com.example.wedding.repository.InvitationRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
 
 import java.time.LocalDateTime;
 
 @SpringBootApplication
 public class WeddingApplication {
 
+	private static final Logger log = LoggerFactory.getLogger(WeddingApplication.class);
+
 	public static void main(String[] args) {
 		SpringApplication.run(WeddingApplication.class, args);
 	}
 
+	/**
+	 * 로컬 개발 편의용 샘플 청첩장 데이터 생성
+	 *
+	 * - spring.profiles.active=local 일 때만 동작 (운영 환경에서는 절대 실행되지 않음)
+	 * - 이미 저장된 청첩장이 하나라도 있으면 건너뜀 (재기동해도 중복 insert 안 됨)
+	 */
 	@Bean
+	@Profile("local")
 	public CommandLineRunner testData(InvitationRepository repository) {
 		return args -> {
+			if (repository.count() > 0) {
+				log.info("[local] 이미 청첩장 데이터가 존재하여 샘플 데이터 생성을 건너뜁니다.");
+				return;
+			}
+
 			Invitation invitation = new Invitation(
 					"민준",
 					"세연",

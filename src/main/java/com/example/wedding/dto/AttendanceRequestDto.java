@@ -21,9 +21,9 @@ public class AttendanceRequestDto {
     @NotNull(message = "참석 여부는 필수입니다.")
     private Boolean attend;
 
-    // 동반 인원 수 (0 이상)
-    @Min(value = 0, message = "동반 인원은 0 이상이어야 합니다.")
-    private Integer companionCount;
+    // 참석 인원 수 (본인 포함, 0 이상 - 불참 시 0 허용)
+    @Min(value = 0, message = "인원 수는 0 이상이어야 합니다.")
+    private Integer guestCount;
 
     /**
      * 기본 생성자
@@ -36,10 +36,10 @@ public class AttendanceRequestDto {
     /**
      * 전체 필드 생성자
      */
-    public AttendanceRequestDto(String name, Boolean attend, Integer companionCount) {
+    public AttendanceRequestDto(String name, Boolean attend, Integer guestCount) {
         this.name = name;
         this.attend = attend;
-        this.companionCount = companionCount;
+        this.guestCount = guestCount;
     }
 
     // ===== getter =====
@@ -52,7 +52,7 @@ public class AttendanceRequestDto {
         return attend;
     }
 
-    public Integer getCompanionCount() {
-        return companionCount;
+    public Integer getGuestCount() {
+        return guestCount;
     }
 }

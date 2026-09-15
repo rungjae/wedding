@@ -21,8 +21,8 @@ public class Attendance {
     // 제출 시간
     private LocalDateTime createdAt;
 
-    //동반인원 카운트
-    private int companionCount;
+    // 참석 인원 (본인 포함 총 인원. 불참 시 0)
+    private int guestCount;
 
     // setter
     public void setName(String name) {
@@ -40,8 +40,8 @@ public class Attendance {
         return attending;
     }
 
-    public int getCompanionCount() {
-        return companionCount;
+    public int getGuestCount() {
+        return guestCount;
     }
 
     public LocalDateTime getCreatedAt() {   // ✅ 관리자 화면용
@@ -52,10 +52,10 @@ public class Attendance {
         // JPA 전용 기본 생성자
     }
 
-    public Attendance(String name, boolean attending, int companionCount) {
+    public Attendance(String name, boolean attending, int guestCount) {
         this.name = name;
         this.attending = attending;
-        this.companionCount = companionCount;
+        this.guestCount = guestCount;
         // createdAt은 영속화 직전에 @PrePersist에서 자동 세팅된다
     }
 
@@ -67,8 +67,8 @@ public class Attendance {
     }
 
 
-    public static Attendance create(String name, boolean attending, int companionCount){
-        return new Attendance(name, attending, companionCount);
+    public static Attendance create(String name, boolean attending, int guestCount){
+        return new Attendance(name, attending, guestCount);
     }
 
 }

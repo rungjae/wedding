@@ -26,14 +26,14 @@ public class AttendanceApiController {
             @Valid @RequestBody AttendanceRequestDto dto
     ) {
         // [비즈니스 로직] 참석 여부에 따른 인원수 보정
-        // 참석(true)인 경우 입력된 인원수를 사용하고, 불참(false)인 경우 강제로 0명 처리함
-        int companionCount = dto.getAttend() ? dto.getCompanionCount() : 0;
+        // 참석(true)인 경우 입력된 인원수(본인 포함)를 사용하고, 불참(false)인 경우 강제로 0명 처리함
+        int guestCount = dto.getAttend() ? dto.getGuestCount() : 0;
 
         // [DB 저장] 검증 및 가공된 데이터를 서비스 계층으로 전달하여 최종 저장
         attendanceService.save(
                 dto.getName(),
                 dto.getAttend(),
-                companionCount
+                guestCount
         );
 
         // [응답] 처리가 성공했음을 알리는 JSON 반환 (예: {"success": true})

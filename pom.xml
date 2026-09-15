@@ -83,13 +83,11 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <!--스프링 시큐리티-->
-        <!--
+        <!-- 스프링 시큐리티: BCryptPasswordEncoder만 사용, 필터체인은 SecurityConfig에서 전면 permitAll로 무력화 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
-        -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>

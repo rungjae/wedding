@@ -29,7 +29,7 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
         SELECT a FROM Attendance a
         WHERE (:name IS NULL OR a.name LIKE %:name%)
           AND (:attending IS NULL OR a.attending = :attending)
-          AND (:companion IS NULL OR a.companionCount >= :companion)
+          AND (:companion IS NULL OR a.guestCount >= :companion)
         ORDER BY a.createdAt DESC
     """)
     List<Attendance> search(
@@ -38,9 +38,9 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
             @Param("companion") Integer companion
     );
 
-    //참석자 총 합을 구하는 쿼리
+    //참석자 총 합(본인 포함)을 구하는 쿼리
     @Query("""
-    SELECT SUM(a.companionCount)
+    SELECT SUM(a.guestCount)
     FROM Attendance a
     WHERE a.attending = true
     """)
@@ -48,7 +48,7 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
 
     //불참석자 총 합을 구하는 쿼리
     @Query("""
-    SELECT SUM(a.companionCount)
+    SELECT SUM(a.guestCount)
     FROM Attendance a
     WHERE a.attending = false
     """)

@@ -2,6 +2,7 @@ package com.example.wedding.controller;
 
 import com.example.wedding.dto.GuestbookRequestDto;
 import com.example.wedding.service.GuestbookService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -22,7 +23,7 @@ public class GuestbookApiController {
      * 방명록 저장 API (JSON 수신)
      */
     @PostMapping
-    public ResponseEntity<String> save(@RequestBody GuestbookRequestDto dto) {
+    public ResponseEntity<String> save(@Valid @RequestBody GuestbookRequestDto dto) {
         // 서비스 호출하여 DB 저장
         guestbookService.save(dto.getName(), dto.getContent());
 

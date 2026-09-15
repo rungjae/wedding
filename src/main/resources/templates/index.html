@@ -417,10 +417,10 @@
         });
 
         function submitForm() {
-            const data = {  //data라는 객체에 이름, 참석 여부, 인원 수를 담음
+            const data = {  //data라는 객체에 이름, 참석 여부, 인원 수(본인 포함)를 담음
                 name: form.name.value.trim(),
                 attend: attendingInput.value === "true",
-                companionCount: Number(guestCountSelect.value)
+                guestCount: Number(guestCountSelect.value)
             };
 
             if (!data.name) {

@@ -1,8 +1,10 @@
 package com.example.wedding.controller;
 
 import com.example.wedding.dto.InvitationAdminDto;
+import com.example.wedding.interceptor.CsrfInterceptor;
 import com.example.wedding.service.AttendanceService;
 import com.example.wedding.service.InvitationService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,8 +34,9 @@ public class AdminController {
     }
 
     @GetMapping("/admin")
-    public String adminForm(Model model){
+    public String adminForm(Model model, HttpSession session){
         model.addAttribute("invitation", invitationService.getAdminInvitation());
+        model.addAttribute("csrfToken", session.getAttribute(CsrfInterceptor.CSRF_SESSION_KEY));
         return "admin/admin-main";
     }
 

@@ -28,6 +28,11 @@ public class Admin {
         // JPA 기본 생성자
     }
 
+    public Admin(String adminId, String adminPw) {
+        this.adminId = adminId;
+        this.adminPw = adminPw;
+    }
+
     public Long getId() {
         return id;
     }
